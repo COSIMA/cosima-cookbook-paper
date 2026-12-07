@@ -5,11 +5,27 @@
 % PREAMBLE
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+% The class loads xcolor itself; pass dvipsnames ahead so RoyalPurple etc. are defined.
+\PassOptionsToPackage{dvipsnames}{xcolor}
+
 % 1.5-spaced peer-review format for submission to AMS journals
 % \documentclass{ametsocV6.2}
 
 % Two-column journal page layout -- for author use only; do not submit in this format.
 \documentclass[twocol]{ametsocV6.2}
+
+% Hyperlinks only in the two-column version (\ifdraft is false with [twocol]).
+\ifdraft\else
+\setlength{\paperwidth}{7.87in}\setlength{\paperheight}{10.5in}% match the class's PDF page size for hyperref
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+\hypersetup{breaklinks = true,
+            colorlinks = true,
+            linkcolor  = blue,
+            urlcolor   = RoyalPurple,
+            citecolor  = Blue,
+            pdftitle   = {COSIMA Cookbook: A community-driven resource for ocean and sea ice modeling science}}
+\fi
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
