@@ -190,6 +190,19 @@ Within this structure, the notebooks leverage and demonstrate open-source tools 
 These include loading model output through Intake-based catalogs \citep{intake} and using Xarray \citep{hoyer2017xarray} and Dask \citep{rocklin2015dask,dask} to process very large multidimensional datasets in parallel.
 The recipe collection includes a Lagrangian particle-tracking workflow built with Parcels \citep{Delandmeter-vanSebille-2019}, as well as analyses that use xgcm \citep{xgcm} to handle variables defined on staggered finite-volume grids, xESMF \citep{xesmf} for regridding model output, eofs \citep{dawson2016eofs} for empirical orthogonal function analysis, and sectionate \citep{sectionate} and regionate \citep{regionate} for extracting grid-consistent transects and regional masks and boundaries.
 Figures are generated using matplotlib \citep{Hunter2007matplotlib}, with Cartopy \citep{cartopy} for map-based visualization.
+Figure~\ref{fig:gallery} shows output from four recipes, which together span global and regional configurations of ACCESS-OM2, ACCESS-OM3, and from a regional configuration of MOM6.
+
+\begin{figure*}[t]
+  \centering
+  \noindent\includegraphics[width=\textwidth]{recipe-gallery.png}
+  \caption{Example output from four COSIMA Cookbook recipes.
+(a) Barotropic streamfunction (Sv) from a pan-Antarctic regional MOM6 configuration at $0.1^\circ$ resolution (Easy Recipe).
+(b) Global meridional overturning circulation (Sv) in potential density coordinates from the 25-km ACCESS-OM3 configuration (Advanced Recipe).
+(c) Antarctic sea ice season duration (days) from ACCESS-OM2-01 (Advanced Recipe).
+(d) Leading empirical orthogonal functions of tropical Pacific sea surface temperature anomalies from the $0.25^\circ$ ACCESS-OM2 configuration forced by JRA55-do over 1958--2018 (Easy Recipe).
+Each panel is reproduced directly from the rendered notebook on the Cookbook website.}
+  \label{fig:gallery}
+\end{figure*}
 
 \section*{Why a cookbook?}
 
