@@ -261,6 +261,8 @@ This is particularly valuable because it is relatively rare for the computer cod
 The COSIMA community provides several examples of the recipe ecosystem being extended into full research projects built on peer-authored software repositories on GitHub, where analysis workflows, methods, and implementation choices are exposed to community scrutiny and reuse.
 In that sense, the Cookbook functions both as a learning resource for end users and as a framework for teaching reproducible scientific communication through notebook design and peer review.
 During regularly organized hackathons, the community reviews, updates, and extends existing recipes, ensuring the Cookbook remains a living resource that keeps pace with evolving tools and community best practices.
+Between hackathons, an automated workflow maintained by ACCESS-NRI runs every recipe each week on Gadi, the NCI supercomputer, using the conda analysis environments that ACCESS-NRI curates for the community (\url{https://github.com/ACCESS-NRI/COSIMA-recipes-workflow}).
+This continuous testing catches recipes broken by updates to the underlying software stack before users encounter them, and a public dashboard reports which recipes currently run successfully (\url{https://access-nri.github.io/COSIMA-recipes-workflow}).
 Since 2018, 50 people have contributed to the repository, and each hackathon brings a burst of merged pull requests and new contributors (Fig.~\ref{fig:growth}).
 Over the same period, a loose collection of mostly unreviewed example notebooks has been replaced by a curated set of tutorials and peer-reviewed recipes.
 
