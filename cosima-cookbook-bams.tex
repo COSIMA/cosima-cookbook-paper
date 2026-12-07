@@ -263,6 +263,20 @@ In that sense, the Cookbook functions both as a learning resource for end users 
 During regularly organized hackathons, the community reviews, updates, and extends existing recipes, ensuring the Cookbook remains a living resource that keeps pace with evolving tools and community best practices.
 Between hackathons, an automated workflow maintained by ACCESS-NRI runs every recipe each week on Gadi, the NCI supercomputer, using the conda analysis environments that ACCESS-NRI curates for the community (\url{https://github.com/ACCESS-NRI/COSIMA-recipes-workflow}).
 This continuous testing catches recipes broken by updates to the underlying software stack before users encounter them, and a public dashboard reports which recipes currently run successfully (\url{https://access-nri.github.io/COSIMA-recipes-workflow}).
+Since 2018, 50 people have contributed to the repository, and each hackathon brings a burst of merged pull requests and new contributors (Fig.~\ref{fig:growth}).
+Over the same period, a loose collection of mostly unreviewed example notebooks has been replaced by a curated set of tutorials and peer-reviewed recipes.
+
+\begin{figure}[t]
+  \centering
+  \noindent\includegraphics[width=\columnwidth]{growth.pdf}
+  \caption{Growth of the COSIMA Cookbook repository since its creation in October 2018.
+(a) Cumulative number of contributors, forks, and stars; contributors are people who authored or co-authored a commit or authored a merged pull request, each counted once across their different accounts and email addresses, with bots and AI coding agents excluded.
+(b) Number of notebooks in the repository, separated into tutorials, recipes, and older unreviewed examples that were progressively reviewed, rewritten, or retired.
+(c) Number of merged pull requests per month.
+Community hackathons (April 2020, January 2023, September 2023, July 2024, September 2025, and June 2026) are marked by purple shading in all panels.
+Data from the GitHub repository history.}
+  \label{fig:growth}
+\end{figure}
 
 The easy access to data and analysis provided by the COSIMA Cookbook has enabled rapid adoption of ACCESS ocean and sea ice model configurations internationally---not only within physical oceanography but also across adjacent disciplines such as marine ecology \citep{FierroArcos2023}, where researchers have used it as an entry point to ACCESS model output.
 This accessibility has facilitated well over 100 peer-reviewed papers (listed at \url{https://scholar.google.com/citations?user=inVqu_4AAAAJ}) and more than 20 PhD projects to completion to date.
