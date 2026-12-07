@@ -39,7 +39,7 @@ ax[2].set_ylabel('Merged PRs\nper month')
 for a,l in zip(ax,'abc'):
     a.grid(axis='y',color=GRID,lw=0.6); a.set_axisbelow(True)
     a.text(0.0,1.02,f'({l})',transform=a.transAxes,fontweight='bold',fontsize=8,va='bottom')
-    for h in (HACK if a is not ax[2] else []): a.axvline(h,color=HC,lw=0.9,ls=(0,(3,2)),zorder=5)
+    for h in (HACK if a is not ax[2] else []): a.axvline(h,color=HC,lw=0.9,ls=(0,(3,2)),alpha=0.8,zorder=5)
 ax[0].text(dt.datetime(2020,5,20),83,'Hackathons',fontsize=6.3,color=HC,va='top')
 ax[2].xaxis.set_major_locator(mdates.YearLocator(2)); ax[2].xaxis.set_major_formatter(mdates.DateFormatter('%Y'))
 ax[2].set_xlim(START,dt.datetime(2027,1,1))
