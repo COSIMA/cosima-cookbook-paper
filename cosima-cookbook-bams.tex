@@ -152,7 +152,7 @@ The easy access to data and analysis it provides has contributed to the internat
 \sigstatement
 Climate and ocean models produce enormous amounts of data, but learning to analyze that data is slow and hard, and much of the know-how lives only in the heads of experienced researchers.
 The COSIMA Cookbook is a free, openly developed collection of step-by-step notebooks that show how to load, analyze, and visualize ocean and sea ice model output, from first steps to advanced diagnostics.
-Written and reviewed by the community that uses it, the Cookbook lowers the barrier for students and scientists from other fields, has supported more than 100 peer-reviewed studies, and offers a template that other modeling communities can follow to share their expertise.
+Written and reviewed by the community that uses it, the Cookbook lowers the barrier to entry for students and scientists from other fields, has supported more than 100 peer-reviewed studies, and offers a template that other modeling communities can follow to share their expertise.
 It also teaches the reasoning needed to check and trust AI-generated analysis code.
 
 \ifdraft\else\clearpage\fi % new page
@@ -168,7 +168,7 @@ Powerful tools for analyzing modern ocean model output already exist, yet the ga
 The COSIMA Cookbook was created to close that gap.
 It is an open educational resource for analyzing ocean and sea ice model output in Jupyter notebooks \citep{kluyver2016jupyter}, developed by the Consortium for Ocean--Sea Ice Modelling in Australia (COSIMA; \url{https://cosima.org.au}) for researchers, students, and practitioners working with large gridded ocean and sea ice model output.
 The Cookbook was born out of the analysis of output from the ACCESS-OM2 global ocean--sea ice model \citep{kiss2020accessom2}, which most recipes still use.
-It has since grown beyond that model: recipes now also analyze the MOM6-based ACCESS-OM3 \citep{adcroft2019om4} and regional and circumpolar MOM6 configurations \citep{barnes2024regionalmom6}, and they have been the community's starting point for analyzing these newer models.
+It has since grown beyond that model: recipes now also analyze the MOM6-based ACCESS-OM3 \citep{adcroft2019om4} and regional and circumpolar MOM6 configurations \citep{barnes2024regionalmom6,schmidt2025aabw}, and they have been the community's starting point for analyzing these newer models.
 The Cookbook is developed openly in a GitHub repository, with all content exposed through a documentation site built with Sphinx \citep{sphinx} (Fig.~\ref{fig:website}).
 Tagged versions of the repository are archived as citable releases \citep{cosimaCookbook}.
 
@@ -190,19 +190,19 @@ Then comes the main part of any cookbook: its recipes.
 Here, by ``recipes'' we mean self-contained notebooks showing how to perform concrete diagnostics and analyses on ocean and sea ice datasets.
 First come the ``Easy Recipes'' that provide a good starting point after the tutorials; then the ``Advanced Recipes'' that are more elaborate and demonstrate advanced analysis techniques.
 Lastly, the ``Regional Specialties'' contain recipes for regional model configurations \citep{barnes2024regionalmom6}.
-This gastronomy framing is shared by other computational workflow collections, such as the Project Pythia Cookbooks (\url{https://cookbooks.projectpythia.org}) for the general geoscience community and the FAIR Cookbook (\url{https://faircookbook.elixir-europe.org}) for working with life science data.
+This gastronomy framing is shared by other computational workflow collections, such as the Project Pythia Cookbooks (\url{https://cookbooks.projectpythia.org}; \citealp{pythiaFoundations}) for the general geoscience community and the FAIR Cookbook (\url{https://faircookbook.elixir-europe.org}; \citealp{roccaserra2023fair}) for working with life science data.
 
 Within this structure, the notebooks leverage and demonstrate open-source tools for the scientific analysis of large data.
 These include loading model output through Intake-based catalogs \citep{intake} and using Xarray \citep{hoyer2017xarray} and Dask \citep{rocklin2015dask,dask} to process very large multidimensional datasets in parallel.
 The recipe collection includes a Lagrangian particle-tracking workflow built with Parcels \citep{Delandmeter-vanSebille-2019}, as well as analyses that use xgcm \citep{xgcm} to handle variables defined on staggered finite-volume grids, xESMF \citep{xesmf} for regridding model output, eofs \citep{dawson2016eofs} for empirical orthogonal function analysis, and sectionate \citep{sectionate} and regionate \citep{regionate} for extracting grid-consistent transects and regional masks and boundaries.
 Figures are generated using matplotlib \citep{Hunter2007matplotlib}, with Cartopy \citep{cartopy} for map-based visualization.
-Figure~\ref{fig:gallery} shows output from four recipes, which together span global and regional configurations of ACCESS-OM2, ACCESS-OM3, and from a regional configuration of MOM6.
+Figure~\ref{fig:gallery} shows output from four recipes, which together span configurations of ACCESS-OM2 and ACCESS-OM3 at different resolutions.
 
 \begin{figure*}[t]
   \centering
   \noindent\includegraphics[width=0.8\textwidth]{recipe-gallery.png}
   \caption{Example output from four COSIMA Cookbook recipes.
-(a) Barotropic streamfunction (Sv) from a pan-Antarctic regional MOM6 configuration at $0.1^\circ$ resolution (Easy Recipe).
+(a) Surface velocity along bathymetric contours (m\,s$^{-1}$) around Antarctica from ACCESS-OM2-01 (Advanced Recipe).
 (b) Global meridional overturning circulation (Sv) in potential density coordinates from the 25-km ACCESS-OM3 configuration (Advanced Recipe).
 (c) Antarctic sea ice season duration (days) from ACCESS-OM2-01 (Advanced Recipe).
 (d) Leading empirical orthogonal functions of tropical Pacific sea surface temperature anomalies from the $0.25^\circ$ ACCESS-OM2 configuration forced by JRA55-do over 1958--2018 (Easy Recipe).
@@ -259,12 +259,12 @@ This makes the Cookbook more than a static collection of examples: it is operati
 At the same time, the notebooks demonstrate broadly transferable workflows for working with labeled geophysical data, so individual lessons can be reused or adapted for specific research questions or for use on other computational platforms.
 
 The project also supports community authorship.
-Contributors are encouraged to submit new notebooks through pull requests, document their methods clearly, and generalize workflows so that they remain useful to others.
+Contributors are encouraged to submit new recipes (i.e., notebooks) through pull requests, document their methods clearly, and generalize workflows so that they remain useful to others.
 This is particularly valuable because it is relatively rare for the computer code underlying scientific analyses to be peer reviewed with the same care as the manuscript itself.
 The COSIMA community provides several examples of the recipe ecosystem being extended into full research projects built on peer-authored software repositories on GitHub, where analysis workflows, methods, and implementation choices are exposed to community scrutiny and reuse.
 In that sense, the Cookbook functions both as a learning resource for end users and as a framework for teaching reproducible scientific communication through notebook design and peer review.
 During regularly organized hackathons, the community reviews, updates, and extends existing recipes, ensuring the Cookbook remains a living resource that keeps pace with evolving tools and community best practices.
-Between hackathons, an automated workflow maintained by ACCESS-NRI runs every recipe each week on Gadi, the NCI supercomputer, using the conda analysis environments that ACCESS-NRI curates for the community (\url{https://github.com/ACCESS-NRI/COSIMA-recipes-workflow}).
+Between hackathons, an automated workflow maintained by Australia's Climate Simulator National Research Infrastructure (ACCESS-NRI) that supports the ACCESS models, runs every recipe each week on Gadi, the NCI supercomputer, using the conda analysis environments that ACCESS-NRI curates for the community (\url{https://github.com/ACCESS-NRI/COSIMA-recipes-workflow}).
 This continuous testing catches recipes broken by updates to the underlying software stack before users encounter them, and a public dashboard reports which recipes currently run successfully (\url{https://access-nri.github.io/COSIMA-recipes-workflow}).
 Since 2018, 50 people have contributed to the repository, and each hackathon brings a burst of merged pull requests and new contributors (Fig.~\ref{fig:growth}).
 Over the same period, a loose collection of mostly unreviewed example notebooks has been replaced by a curated set of tutorials and peer-reviewed recipes.
@@ -284,11 +284,21 @@ Data from the GitHub repository history.}
 The easy access to data and analysis provided by the COSIMA Cookbook has enabled rapid adoption of ACCESS ocean and sea ice model configurations internationally---not only within physical oceanography but also across adjacent disciplines such as marine ecology \citep{FierroArcos2023}, where researchers have used it as an entry point to ACCESS model output.
 This accessibility has facilitated well over 100 peer-reviewed papers (listed at \url{https://scholar.google.com/citations?user=inVqu_4AAAAJ}) and more than 20 PhD projects to completion to date.
 
-%% TODO (BAMS guidance): add a short closing section on what comes next and how
-%% others can get involved -- e.g., contributing recipes, adapting the Cookbook
-%% model to other modeling communities, and collaboration opportunities.
-%% The AMS "Writing for BAMS" guidance calls follow-up work and collaboration
-%% "perhaps the most important element".
+\section*{Join the kitchen}
+
+Anyone can read every recipe, together with its output, on the Cookbook website; running the recipes on COSIMA model output requires an account at NCI.
+Contributions need not be finished: the contributor guide encourages authors to open a pull request early and ask for feedback, or to seek advice on the ACCESS-Hive Forum (\url{https://forum.access-hive.org.au}), and anyone can review an open pull request.
+Reporting a broken notebook or requesting a missing diagnostic through a GitHub issue helps just as much.
+
+The next phase of the Cookbook follows the community's move to MOM6-based models.
+Since 2025, several recipes have been rewritten for MOM6 output and others now explain how to adapt them; we will continue this work as ACCESS-OM3 and regional MOM6 configurations are taken up more widely.
+With a single recipe so far, the Regional Specialties section has the most room to grow, and we particularly welcome contributions from regional modelers.
+
+Other modeling communities can reuse the Cookbook's ingredients as they stand.
+The Cookbook and its weekly testing workflow are both openly licensed (Apache 2.0) on GitHub, so their structure, contributor guidelines, and tests can be adapted to another model and computing system.
+We welcome collaborations with groups that want to start a cookbook of their own, and with efforts such as Project Pythia that share recipes across the geosciences.
+
+We have been surprised by the success and the benefits the Cookbook brought to our community, and we envision that this might inspire other communities as well.
 
 \ifdraft\clearpage\fi % new page before acknowledgments only in the single-column draft layout
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
