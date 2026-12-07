@@ -264,7 +264,7 @@ This is particularly valuable because it is relatively rare for the computer cod
 The COSIMA community provides several examples of the recipe ecosystem being extended into full research projects built on peer-authored software repositories on GitHub, where analysis workflows, methods, and implementation choices are exposed to community scrutiny and reuse.
 In that sense, the Cookbook functions both as a learning resource for end users and as a framework for teaching reproducible scientific communication through notebook design and peer review.
 During regularly organized hackathons, the community reviews, updates, and extends existing recipes, ensuring the Cookbook remains a living resource that keeps pace with evolving tools and community best practices.
-Between hackathons, an automated workflow maintained by Australia's Climate Simulator (ACCESS-NRI), the national research infrastructure that supports the ACCESS models, runs every recipe each week on Gadi, the NCI supercomputer, using the conda analysis environments that ACCESS-NRI curates for the community (\url{https://github.com/ACCESS-NRI/COSIMA-recipes-workflow}).
+Between hackathons, an automated workflow maintained by Australia's Climate Simulator National Research Infrastructure (ACCESS-NRI) that supports the ACCESS models, runs every recipe each week on Gadi, the NCI supercomputer, using the conda analysis environments that ACCESS-NRI curates for the community (\url{https://github.com/ACCESS-NRI/COSIMA-recipes-workflow}).
 This continuous testing catches recipes broken by updates to the underlying software stack before users encounter them, and a public dashboard reports which recipes currently run successfully (\url{https://access-nri.github.io/COSIMA-recipes-workflow}).
 Since 2018, 50 people have contributed to the repository, and each hackathon brings a burst of merged pull requests and new contributors (Fig.~\ref{fig:growth}).
 Over the same period, a loose collection of mostly unreviewed example notebooks has been replaced by a curated set of tutorials and peer-reviewed recipes.
@@ -284,11 +284,20 @@ Data from the GitHub repository history.}
 The easy access to data and analysis provided by the COSIMA Cookbook has enabled rapid adoption of ACCESS ocean and sea ice model configurations internationally---not only within physical oceanography but also across adjacent disciplines such as marine ecology \citep{FierroArcos2023}, where researchers have used it as an entry point to ACCESS model output.
 This accessibility has facilitated well over 100 peer-reviewed papers (listed at \url{https://scholar.google.com/citations?user=inVqu_4AAAAJ}) and more than 20 PhD projects to completion to date.
 
-%% TODO (BAMS guidance): add a short closing section on what comes next and how
-%% others can get involved -- e.g., contributing recipes, adapting the Cookbook
-%% model to other modeling communities, and collaboration opportunities.
-%% The AMS "Writing for BAMS" guidance calls follow-up work and collaboration
-%% "perhaps the most important element".
+\section*{Join the kitchen}
+
+The Cookbook is only as good as the recipes its community contributes, and we invite new cooks.
+Anyone can propose a recipe by opening an issue or a pull request on GitHub, following the contributor guide and notebook guidelines on the website; each submission is reviewed by members of the community before it is merged.
+Users who are not yet ready to write a recipe can still help by reporting a broken notebook, asking for a diagnostic they need, or reviewing a pull request.
+Researchers outside Australia are welcome to join the hackathons, which are run online as well as in person.
+
+The next phase of the Cookbook follows the community's own transition to MOM6-based models.
+As ACCESS-OM3 and regional MOM6 configurations become the standard tools for COSIMA science, more recipes will be written or adapted for them, and model-agnostic workflows that run on output from several models will become a priority.
+
+We also hope that other modeling communities will borrow the recipe itself rather than the dishes.
+Its ingredients are simple: self-contained notebooks that pair tutorials with recipes, peer review of analysis code through pull requests, regular hackathons, and automated testing against the community's shared data and software environment.
+None of these is specific to ocean models or to Australian infrastructure.
+We would welcome collaborations with groups that want to build a cookbook for their own models, and with efforts such as Project Pythia that share recipes across the geosciences.
 
 \ifdraft\clearpage\fi % new page before acknowledgments only in the single-column draft layout
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
