@@ -132,7 +132,13 @@ and Jan~Zika\aff{o}
 % ABSTRACT (250 words maximum)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\abstract{The COSIMA Cookbook is an open educational resource for analyzing ocean and sea ice model output in Jupyter notebooks. It has been developed by the Consortium for Ocean--Sea Ice Modelling in Australia (COSIMA) as a community resource for researchers, students, and practitioners working with large gridded datasets, especially output from the ACCESS ocean--sea ice model configurations. The Cookbook is organized around a gastronomy theme: ``Cooking Tutorials'' teach generic, transferable techniques for handling model output, while ``Easy Recipes,'' ``Advanced Recipes,'' and ``Regional Specialties'' are self-contained notebooks that show how to perform concrete diagnostics and analyses. Along the way, the notebooks demonstrate open-source tools for the scientific analysis of large data, including Intake catalogs, Xarray, Dask, xgcm, xESMF, eofs, Parcels, matplotlib, and Cartopy. The Cookbook addresses the steep entry cost of analyzing climate model output: it packages expert, often tacit, knowledge into complete, well-documented, and reusable workflows, in the same medium in which researchers actually work. It is developed openly on GitHub, is published as a documentation website, and is continuously reviewed and extended by its community through pull requests and regular hackathons. The easy access to data and analysis it provides has contributed to the international adoption of ACCESS ocean and sea ice model configurations, and has facilitated well over 100 peer-reviewed papers and more than 20 PhD projects.}
+\abstract{The COSIMA Cookbook is an open educational resource for analyzing ocean and sea ice model output in Jupyter notebooks.
+It has been developed by the Consortium for Ocean--Sea Ice Modelling in Australia (COSIMA) as a community resource for researchers, students, and practitioners working with large gridded datasets, especially output from the ACCESS ocean--sea ice model configurations.
+The Cookbook is organized around a gastronomy theme: ``Cooking Tutorials'' teach generic, transferable techniques for handling model output, while ``Easy Recipes,'' ``Advanced Recipes,'' and ``Regional Specialties'' are self-contained notebooks that show how to perform concrete diagnostics and analyses.
+Along the way, the notebooks demonstrate open-source tools for the scientific analysis of large data, including Intake catalogs, Xarray, Dask, xgcm, xESMF, eofs, Parcels, matplotlib, and Cartopy.
+The Cookbook addresses the steep entry cost of analyzing climate model output: it packages expert, often tacit, knowledge into complete, well-documented, and reusable workflows, in the same medium in which researchers actually work.
+It is developed openly on GitHub, is published as a documentation website, and is continuously reviewed and extended by its community through pull requests and regular hackathons.
+The easy access to data and analysis it provides has contributed to the international adoption of ACCESS ocean and sea ice model configurations, and has facilitated well over 100 peer-reviewed papers and more than 20 PhD projects.}
 
 \begin{document}
 
@@ -143,7 +149,10 @@ and Jan~Zika\aff{o}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \sigstatement
-Climate and ocean models produce enormous amounts of data, but learning to analyze that data is slow and hard, and much of the know-how lives only in the heads of experienced researchers. The COSIMA Cookbook is a free, openly developed collection of step-by-step notebooks that show how to load, analyze, and visualize ocean and sea ice model output, from first steps to advanced diagnostics. Written and reviewed by the community that uses it, the Cookbook lowers the barrier for students and scientists from other fields, has supported more than 100 peer-reviewed studies, and offers a template that other modeling communities can follow to share their expertise. It also teaches the reasoning needed to check and trust AI-generated analysis code.
+Climate and ocean models produce enormous amounts of data, but learning to analyze that data is slow and hard, and much of the know-how lives only in the heads of experienced researchers.
+The COSIMA Cookbook is a free, openly developed collection of step-by-step notebooks that show how to load, analyze, and visualize ocean and sea ice model output, from first steps to advanced diagnostics.
+Written and reviewed by the community that uses it, the Cookbook lowers the barrier for students and scientists from other fields, has supported more than 100 peer-reviewed studies, and offers a template that other modeling communities can follow to share their expertise.
+It also teaches the reasoning needed to check and trust AI-generated analysis code.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % MAIN BODY
@@ -151,51 +160,106 @@ Climate and ocean models produce enormous amounts of data, but learning to analy
 
 \section*{From broken scripts to a community cookbook}
 
-Powerful tools for analyzing modern ocean model output already exist, yet the gap between package-level documentation and reproducible end-to-end workflows often leaves new users on their own. The COSIMA Cookbook was created to close that gap. It is an open educational resource for analyzing ocean and sea ice model output in Jupyter notebooks \citep{kluyver2016jupyter}, developed by the Consortium for Ocean--Sea Ice Modelling in Australia (COSIMA; \url{https://cosima.org.au}) for researchers, students, and practitioners working with large gridded datasets, especially output from the ACCESS ocean--sea ice model configurations \citep[e.g.,][]{kiss2020accessom2}. The Cookbook is developed openly in a GitHub repository, with all content exposed through a documentation site built with Sphinx \citep{sphinx} (Fig.~\ref{fig:website}). Tagged versions of the repository are archived as citable releases \citep{cosimaCookbook}.
+Powerful tools for analyzing modern ocean model output already exist, yet the gap between package-level documentation and reproducible end-to-end workflows often leaves new users on their own.
+The COSIMA Cookbook was created to close that gap.
+It is an open educational resource for analyzing ocean and sea ice model output in Jupyter notebooks \citep{kluyver2016jupyter}, developed by the Consortium for Ocean--Sea Ice Modelling in Australia (COSIMA; \url{https://cosima.org.au}) for researchers, students, and practitioners working with large gridded datasets, especially output from the ACCESS ocean--sea ice model configurations \citep[e.g.,][]{kiss2020accessom2}.
+The Cookbook is developed openly in a GitHub repository, with all content exposed through a documentation site built with Sphinx \citep{sphinx} (Fig.~\ref{fig:website}).
+Tagged versions of the repository are archived as citable releases \citep{cosimaCookbook}.
 
-The Cookbook grew out of a loosely organized collection of Python scripts and Jupyter notebooks---many of which were broken. During the first COVID-19 lockdown in 2020, the community held its first hackathon \citep{cosima_hackathon_2020}: a full-day online sprint to bring those notebooks up to date. Annual workshops and hackathons since then have gradually shaped the repository into its current curated state.
+The Cookbook grew out of a loosely organized collection of Python scripts and Jupyter notebooks---many of which were broken.
+During the first COVID-19 lockdown in 2020, the community held its first hackathon \citep{cosima_hackathon_2020}: a full-day online sprint to bring those notebooks up to date.
+Annual workshops and hackathons since then have gradually shaped the repository into its current curated state.
 
 \begin{figure*}[t]
   \centering
   \noindent\includegraphics[width=\textwidth]{website.png}
-  \caption{The COSIMA Cookbook documentation website, showing the browsable Sphinx-based landing page used to navigate tutorials and recipes. The website lives at \protect\url{https://cosima-recipes.readthedocs.io}.}
+  \caption{The COSIMA Cookbook documentation website, showing the browsable Sphinx-based landing page used to navigate tutorials and recipes.
+The website lives at \protect\url{https://cosima-recipes.readthedocs.io}.}
   \label{fig:website}
 \end{figure*}
 
-The COSIMA Cookbook is deliberately organized using a gastronomy theme to help users quickly understand and navigate the website. ``Cooking Tutorials'' are tutorials that teach generic, transferable techniques for handling ocean--sea ice model output; they give users the foundations for understanding the analysis done in the examples. Then comes the main part of any cookbook: its recipes. Here, by ``recipes'' we mean self-contained notebooks showing how to perform concrete diagnostics and analyses on ocean and sea ice datasets. First come the ``Easy Recipes'' that provide a good starting point after the tutorials; then the ``Advanced Recipes'' that are more elaborate and demonstrate advanced analysis techniques. Lastly, the ``Regional Specialties'' contain recipes for regional model configurations \citep{barnes2024regionalmom6}. This gastronomy framing is shared by other computational workflow collections, such as the Project Pythia Cookbooks (\url{https://cookbooks.projectpythia.org}) for the general geoscience community and the FAIR Cookbook (\url{https://faircookbook.elixir-europe.org}) for working with life science data.
+The COSIMA Cookbook is deliberately organized using a gastronomy theme to help users quickly understand and navigate the website.
+``Cooking Tutorials'' are tutorials that teach generic, transferable techniques for handling ocean--sea ice model output; they give users the foundations for understanding the analysis done in the examples.
+Then comes the main part of any cookbook: its recipes.
+Here, by ``recipes'' we mean self-contained notebooks showing how to perform concrete diagnostics and analyses on ocean and sea ice datasets.
+First come the ``Easy Recipes'' that provide a good starting point after the tutorials; then the ``Advanced Recipes'' that are more elaborate and demonstrate advanced analysis techniques.
+Lastly, the ``Regional Specialties'' contain recipes for regional model configurations \citep{barnes2024regionalmom6}.
+This gastronomy framing is shared by other computational workflow collections, such as the Project Pythia Cookbooks (\url{https://cookbooks.projectpythia.org}) for the general geoscience community and the FAIR Cookbook (\url{https://faircookbook.elixir-europe.org}) for working with life science data.
 
-Within this structure, the notebooks leverage and demonstrate open-source tools for the scientific analysis of large data. These include loading model output through Intake-based catalogs \citep{intake} and using Xarray \citep{hoyer2017xarray} and Dask \citep{rocklin2015dask,dask} to process very large multidimensional datasets in parallel. The recipe collection includes a Lagrangian particle-tracking workflow built with Parcels \citep{Delandmeter-vanSebille-2019}, as well as analyses that use xgcm \citep{xgcm} to handle variables defined on staggered finite-volume grids, xESMF \citep{xesmf} for regridding model output, eofs \citep{dawson2016eofs} for empirical orthogonal function analysis, and sectionate \citep{sectionate} and regionate \citep{regionate} for extracting grid-consistent transects and regional masks and boundaries. Figures are generated using matplotlib \citep{Hunter2007matplotlib}, with Cartopy \citep{cartopy} for map-based visualization. Figure~\ref{fig:gallery} shows output from four recipes, which together span global and regional configurations of ACCESS-OM2, ACCESS-OM3, and MOM6.
+Within this structure, the notebooks leverage and demonstrate open-source tools for the scientific analysis of large data.
+These include loading model output through Intake-based catalogs \citep{intake} and using Xarray \citep{hoyer2017xarray} and Dask \citep{rocklin2015dask,dask} to process very large multidimensional datasets in parallel.
+The recipe collection includes a Lagrangian particle-tracking workflow built with Parcels \citep{Delandmeter-vanSebille-2019}, as well as analyses that use xgcm \citep{xgcm} to handle variables defined on staggered finite-volume grids, xESMF \citep{xesmf} for regridding model output, eofs \citep{dawson2016eofs} for empirical orthogonal function analysis, and sectionate \citep{sectionate} and regionate \citep{regionate} for extracting grid-consistent transects and regional masks and boundaries.
+Figures are generated using matplotlib \citep{Hunter2007matplotlib}, with Cartopy \citep{cartopy} for map-based visualization.
+Figure~\ref{fig:gallery} shows output from four recipes, which together span global and regional configurations of ACCESS-OM2, ACCESS-OM3, and MOM6.
 
 \begin{figure*}[t]
   \centering
   \noindent\includegraphics[width=\textwidth]{recipe-gallery.png}
-  \caption{Example output from four COSIMA Cookbook recipes. (a) Barotropic streamfunction (Sv) from a pan-Antarctic regional MOM6 configuration at $0.1^\circ$ resolution (Easy Recipe). (b) Global meridional overturning circulation (Sv) in potential density coordinates from the 25-km ACCESS-OM3 configuration (Advanced Recipe). (c) Antarctic sea ice season duration (days) from ACCESS-OM2-01 (Advanced Recipe). (d) Leading empirical orthogonal functions of tropical Pacific sea surface temperature anomalies from the $0.25^\circ$ ACCESS-OM2 configuration forced by JRA55-do over 1958--2018 (Easy Recipe). Each panel is reproduced directly from the rendered notebook on the Cookbook website.}
+  \caption{Example output from four COSIMA Cookbook recipes.
+(a) Barotropic streamfunction (Sv) from a pan-Antarctic regional MOM6 configuration at $0.1^\circ$ resolution (Easy Recipe).
+(b) Global meridional overturning circulation (Sv) in potential density coordinates from the 25-km ACCESS-OM3 configuration (Advanced Recipe).
+(c) Antarctic sea ice season duration (days) from ACCESS-OM2-01 (Advanced Recipe).
+(d) Leading empirical orthogonal functions of tropical Pacific sea surface temperature anomalies from the $0.25^\circ$ ACCESS-OM2 configuration forced by JRA55-do over 1958--2018 (Easy Recipe).
+Each panel is reproduced directly from the rendered notebook on the Cookbook website.}
   \label{fig:gallery}
 \end{figure*}
 
 \section*{Why a cookbook?}
 
-Analyzing or configuring climate models carries a steep entry cost. New users must learn how to find datasets, load them efficiently, interpret metadata, operate on multidimensional arrays, and produce scientifically meaningful diagnostics. Productive use requires fluency not only in Python and Jupyter, but also in navigating high-dimensional, often very large model output, shared high-performance computing environments, and domain-specific analysis conventions \citep{cosima_movie}. General-purpose libraries such as Xarray \citep{hoyer2017xarray} provide the foundations for these tasks, but they do not by themselves show a learner how to translate a research question into a robust analysis workflow for a specific model and computing environment. The Cookbook serves as a learning tool for those new to ocean and sea ice science, showing how to interrogate model output and visualize commonly used diagnostics---skills that transfer broadly across models and computing environments.
+Analyzing or configuring climate models carries a steep entry cost.
+New users must learn how to find datasets, load them efficiently, interpret metadata, operate on multidimensional arrays, and produce scientifically meaningful diagnostics.
+Productive use requires fluency not only in Python and Jupyter, but also in navigating high-dimensional, often very large model output, shared high-performance computing environments, and domain-specific analysis conventions \citep{cosima_movie}.
+General-purpose libraries such as Xarray \citep{hoyer2017xarray} provide the foundations for these tasks, but they do not by themselves show a learner how to translate a research question into a robust analysis workflow for a specific model and computing environment.
+The Cookbook serves as a learning tool for those new to ocean and sea ice science, showing how to interrogate model output and visualize commonly used diagnostics---skills that transfer broadly across models and computing environments.
 
-The gap is not only pedagogical; it directly slows science. Before any analysis can begin, a newcomer typically spends substantial time deciphering the structure of the output, the relevant conventions, and the computational environment. There is also substantial scientific labor embedded in many common diagnostics: some calculations require nontrivial development, understanding of model numerics, and validation before they can be used with confidence---these are the ``Advanced Recipes.'' If every new user had to reconstruct those workflows independently, enormous effort would be spent rebuilding analysis code rather than doing science.
+The gap is not only pedagogical; it directly slows science.
+Before any analysis can begin, a newcomer typically spends substantial time deciphering the structure of the output, the relevant conventions, and the computational environment.
+There is also substantial scientific labor embedded in many common diagnostics: some calculations require nontrivial development, understanding of model numerics, and validation before they can be used with confidence---these are the ``Advanced Recipes.''
+If every new user had to reconstruct those workflows independently, enormous effort would be spent rebuilding analysis code rather than doing science.
 
-The COSIMA Cookbook facilitates knowledge sharing and accelerates research with a domain-specific, openly maintained collection of computational lessons and examples. Its contribution is not a new analysis library; rather, it is a reusable scientific and educational resource that exposes complete, well-documented workflows in the same notebook format in which many researchers actually explore data and communicate methods. By choosing notebooks instead of packaging these examples only as a software library, the project makes intermediate reasoning, methodological choices, and practical execution details visible to learners, while still giving more experienced users analysis patterns they can adapt directly for research. This approach reflects a broader movement toward open educational resources that enable computational learning through authentic practice.
+The COSIMA Cookbook facilitates knowledge sharing and accelerates research with a domain-specific, openly maintained collection of computational lessons and examples.
+Its contribution is not a new analysis library; rather, it is a reusable scientific and educational resource that exposes complete, well-documented workflows in the same notebook format in which many researchers actually explore data and communicate methods.
+By choosing notebooks instead of packaging these examples only as a software library, the project makes intermediate reasoning, methodological choices, and practical execution details visible to learners, while still giving more experienced users analysis patterns they can adapt directly for research.
+This approach reflects a broader movement toward open educational resources that enable computational learning through authentic practice.
 
-Several design decisions have made the Cookbook particularly useful for adoption by other groups. First, each notebook is intended to be self-contained and well documented, so learners can read, run, and modify a complete workflow without reconstructing missing context from scattered notes. Second, the repository distinguishes tutorials from recipes: tutorials teach transferable skills, while recipes demonstrate how those skills combine in realistic analysis tasks. Third, the project includes contributor guidance and notebook review conventions that encourage new analyses to be written in a reusable and pedagogically clear style. A caveat is that most recipes use high-resolution model output with datasets of order terabytes, so the underlying data are not always practical to distribute or mirror in full. However, beyond the data-loading step, which usually happens early in each recipe, the analysis workflows are generally applicable to most ocean--sea ice model outputs that can be loaded with Xarray.
+Several design decisions have made the Cookbook particularly useful for adoption by other groups.
+First, each notebook is intended to be self-contained and well documented, so learners can read, run, and modify a complete workflow without reconstructing missing context from scattered notes.
+Second, the repository distinguishes tutorials from recipes: tutorials teach transferable skills, while recipes demonstrate how those skills combine in realistic analysis tasks.
+Third, the project includes contributor guidance and notebook review conventions that encourage new analyses to be written in a reusable and pedagogically clear style.
+A caveat is that most recipes use high-resolution model output with datasets of order terabytes, so the underlying data are not always practical to distribute or mirror in full.
+However, beyond the data-loading step, which usually happens early in each recipe, the analysis workflows are generally applicable to most ocean--sea ice model outputs that can be loaded with Xarray.
 
-This design makes the Cookbook valuable beyond the immediate COSIMA context. Many research communities maintain model output on shared infrastructure and face the same challenge: turning expert tacit knowledge into examples that newcomers can adapt. The Cookbook offers a model for how a scientific collaboration can capture that knowledge in version-controlled notebooks, publish it as a living open resource online, and continuously improve it through community contribution.
+This design makes the Cookbook valuable beyond the immediate COSIMA context.
+Many research communities maintain model output on shared infrastructure and face the same challenge: turning expert tacit knowledge into examples that newcomers can adapt.
+The Cookbook offers a model for how a scientific collaboration can capture that knowledge in version-controlled notebooks, publish it as a living open resource online, and continuously improve it through community contribution.
 
-The rise of AI-assisted coding tools adds a further dimension to the Cookbook's value---and arguably makes it more important, not less. Such tools can rapidly generate analysis code, and they produce far better results when given a well-structured, domain-specific recipe as context rather than starting from scratch. But the deeper point is this: as AI-generated code becomes routine, the critical skill shifts from \emph{writing} code to \emph{understanding and evaluating} it. A researcher who has worked through the Cookbook knows why a workflow is structured the way it is---which parameters matter, where scientific assumptions enter, and what a plausible result looks like. That understanding is what allows AI-generated code to be trusted, corrected, and adapted for specific science questions. Resources that teach the reasoning behind an analysis, not just its mechanics, therefore grow more valuable alongside AI adoption.
+The rise of AI-assisted coding tools adds a further dimension to the Cookbook's value---and arguably makes it more important, not less.
+Such tools can rapidly generate analysis code, and they produce far better results when given a well-structured, domain-specific recipe as context rather than starting from scratch.
+But the deeper point is this: as AI-generated code becomes routine, the critical skill shifts from \emph{writing} code to \emph{understanding and evaluating} it.
+A researcher who has worked through the Cookbook knows why a workflow is structured the way it is---which parameters matter, where scientific assumptions enter, and what a plausible result looks like.
+That understanding is what allows AI-generated code to be trusted, corrected, and adapted for specific science questions.
+Resources that teach the reasoning behind an analysis, not just its mechanics, therefore grow more valuable alongside AI adoption.
 
 \section*{Learning by cooking}
 
-Pedagogy is central to the project, and the learning experience is organized as a progression. The ``Cooking Tutorials'' introduce generic skills such as loading model output, working with labeled arrays, plotting, and interacting with shared data catalogs. These lead into domain-focused recipes, giving learners an incremental path from first contact with the data ecosystem to adapting full workflows for their own science questions. The categories of ``easy'' and ``advanced'' recipes provide a lightweight cue about expected complexity and scope.
+Pedagogy is central to the project, and the learning experience is organized as a progression.
+The ``Cooking Tutorials'' introduce generic skills such as loading model output, working with labeled arrays, plotting, and interacting with shared data catalogs.
+These lead into domain-focused recipes, giving learners an incremental path from first contact with the data ecosystem to adapting full workflows for their own science questions.
+The categories of ``easy'' and ``advanced'' recipes provide a lightweight cue about expected complexity and scope.
 
-The tutorials and recipes showcase Jupyter-based analysis that can be run directly on Australia's National Computational Infrastructure (NCI), and include guidance on running notebooks through JupyterLab sessions and on accessing shared data holdings. This makes the Cookbook more than a static collection of examples: it is operational documentation for a real analysis environment. At the same time, the notebooks demonstrate broadly transferable workflows for working with labeled geophysical data, so individual lessons can be reused or adapted for specific research questions or for use on other computational platforms.
+The tutorials and recipes showcase Jupyter-based analysis that can be run directly on Australia's National Computational Infrastructure (NCI), and include guidance on running notebooks through JupyterLab sessions and on accessing shared data holdings.
+This makes the Cookbook more than a static collection of examples: it is operational documentation for a real analysis environment.
+At the same time, the notebooks demonstrate broadly transferable workflows for working with labeled geophysical data, so individual lessons can be reused or adapted for specific research questions or for use on other computational platforms.
 
-The project also supports community authorship. Contributors are encouraged to submit new notebooks through pull requests, document their methods clearly, and generalize workflows so that they remain useful to others. This is particularly valuable because it is relatively rare for the computer code underlying scientific analyses to be peer reviewed with the same care as the manuscript itself. The COSIMA community provides several examples of the recipe ecosystem being extended into full research projects built on peer-authored software repositories on GitHub, where analysis workflows, methods, and implementation choices are exposed to community scrutiny and reuse. In that sense, the Cookbook functions both as a learning resource for end users and as a framework for teaching reproducible scientific communication through notebook design and peer review. During regularly organized hackathons, the community reviews, updates, and extends existing recipes, ensuring the Cookbook remains a living resource that keeps pace with evolving tools and community best practices.
+The project also supports community authorship.
+Contributors are encouraged to submit new notebooks through pull requests, document their methods clearly, and generalize workflows so that they remain useful to others.
+This is particularly valuable because it is relatively rare for the computer code underlying scientific analyses to be peer reviewed with the same care as the manuscript itself.
+The COSIMA community provides several examples of the recipe ecosystem being extended into full research projects built on peer-authored software repositories on GitHub, where analysis workflows, methods, and implementation choices are exposed to community scrutiny and reuse.
+In that sense, the Cookbook functions both as a learning resource for end users and as a framework for teaching reproducible scientific communication through notebook design and peer review.
+During regularly organized hackathons, the community reviews, updates, and extends existing recipes, ensuring the Cookbook remains a living resource that keeps pace with evolving tools and community best practices.
 
-The easy access to data and analysis provided by the COSIMA Cookbook has enabled rapid adoption of ACCESS ocean and sea ice model configurations internationally---not only within physical oceanography but also across adjacent disciplines such as marine ecology \citep{FierroArcos2023}, where researchers have used it as an entry point to ACCESS model output. This accessibility has facilitated well over 100 peer-reviewed papers (listed at \url{https://scholar.google.com/citations?user=inVqu_4AAAAJ}) and more than 20 PhD projects to completion to date.
+The easy access to data and analysis provided by the COSIMA Cookbook has enabled rapid adoption of ACCESS ocean and sea ice model configurations internationally---not only within physical oceanography but also across adjacent disciplines such as marine ecology \citep{FierroArcos2023}, where researchers have used it as an entry point to ACCESS model output.
+This accessibility has facilitated well over 100 peer-reviewed papers (listed at \url{https://scholar.google.com/citations?user=inVqu_4AAAAJ}) and more than 20 PhD projects to completion to date.
 
 %% TODO (BAMS guidance): add a short closing section on what comes next and how
 %% others can get involved -- e.g., contributing recipes, adapting the Cookbook
@@ -208,14 +272,17 @@ The easy access to data and analysis provided by the COSIMA Cookbook has enabled
 % ACKNOWLEDGMENTS
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \acknowledgments
-This work was supported by computational resources provided by the Australian Government through the National Computational Infrastructure (NCI) under the National Computational Merit Allocation Scheme and the Australian National University Allocation Scheme. We thank the vibrant communities of the Consortium for Ocean--Sea Ice Modelling in Australia (COSIMA; \url{https://cosima.org.au}) and Australia's Climate Simulator (ACCESS-NRI; \url{https://access-nri.org.au}) for making the ACCESS-OM2 and ACCESS-OM3 outputs and analysis tools available through the NCI. We further acknowledge funding from the Australian Research Council under the Centres of Excellence for Climate Extremes CE170100023 and for the Weather of the 21st Century CE230100012, the Linkage Infrastructure, Equipment and Facilities LP160100073 and LP200100406, and the Discovery Project DP240101274.
+This work was supported by computational resources provided by the Australian Government through the National Computational Infrastructure (NCI) under the National Computational Merit Allocation Scheme and the Australian National University Allocation Scheme.
+We thank the vibrant communities of the Consortium for Ocean--Sea Ice Modelling in Australia (COSIMA; \url{https://cosima.org.au}) and Australia's Climate Simulator (ACCESS-NRI; \url{https://access-nri.org.au}) for making the ACCESS-OM2 and ACCESS-OM3 outputs and analysis tools available through the NCI.
+We further acknowledge funding from the Australian Research Council under the Centres of Excellence for Climate Extremes CE170100023 and for the Weather of the 21st Century CE230100012, the Linkage Infrastructure, Equipment and Facilities LP160100073 and LP200100406, and the Discovery Project DP240101274.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % AVAILABILITY STATEMENT
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \availstatement
 %% TODO: check wording, licence, and data-access details.
-The COSIMA Cookbook is openly developed at \url{https://github.com/COSIMA/cosima-recipes} and rendered at \url{https://cosima-recipes.readthedocs.io}; tagged releases are archived on Zenodo \citep{cosimaCookbook}. The ACCESS model output used by the recipes is hosted on the National Computational Infrastructure (NCI) in Australia and is accessible to registered NCI users.
+The COSIMA Cookbook is openly developed at \url{https://github.com/COSIMA/cosima-recipes} and rendered at \url{https://cosima-recipes.readthedocs.io}; tagged releases are archived on Zenodo \citep{cosimaCookbook}.
+The ACCESS model output used by the recipes is hosted on the National Computational Infrastructure (NCI) in Australia and is accessible to registered NCI users.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % REFERENCES
