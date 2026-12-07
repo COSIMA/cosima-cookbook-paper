@@ -12,6 +12,7 @@ merged=collections.Counter()
 for l in open('/tmp/gh/pulls.tsv'):
     n,c,m,u=l.rstrip('\n').split('\t')
     if m: merged[m[:7]]+=1
+HACK=[dt.datetime(y,m,15) for y,m in [(2020,4),(2023,1),(2023,9),(2024,7),(2025,9),(2026,6)]]
 END=dt.datetime(2026,12,7); START=dt.datetime(2018,9,1)
 C=['#257de0','#f47230','#00b894']; INK='#333333'; GRID='#e6e6e6'
 plt.rcParams.update({'font.size':7.5,'axes.edgecolor':'#999999','axes.labelcolor':INK,'xtick.color':INK,'ytick.color':INK,'axes.spines.top':False,'axes.spines.right':False})
@@ -36,8 +37,8 @@ ax[2].set_ylabel('Merged PRs\nper month')
 for a,l in zip(ax,'abc'):
     a.grid(axis='y',color=GRID,lw=0.6); a.set_axisbelow(True)
     a.text(0.0,1.02,f'({l})',transform=a.transAxes,fontweight='bold',fontsize=8,va='bottom')
-    a.axvline(dt.datetime(2020,4,15),color='#999999',lw=0.8,ls=(0,(3,2)))
-ax[0].text(dt.datetime(2020,5,20),80,'First hackathon\n(Apr 2020)',fontsize=6.3,color='#555555',va='top')
+    for h in HACK: a.axvline(h,color='#999999',lw=0.7,ls=(0,(3,2)),zorder=0)
+ax[0].text(dt.datetime(2020,5,20),83,'Dashed lines:\nhackathons',fontsize=6.3,color='#555555',va='top')
 ax[2].xaxis.set_major_locator(mdates.YearLocator(2)); ax[2].xaxis.set_major_formatter(mdates.DateFormatter('%Y'))
 ax[2].set_xlim(START,dt.datetime(2027,1,1))
 plt.setp(ax[2].get_xticklabels(),rotation=0)
