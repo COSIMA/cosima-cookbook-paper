@@ -34,13 +34,13 @@ ax[1].set_ylim(0,62)
 # (c)
 months=sorted(merged); xm=[dt.datetime(int(m[:4]),int(m[5:]),15) for m in months]
 hm={h.strftime('%Y-%m') for h in HACK}
-ax[2].bar(xm,[merged[m] for m in months],width=24,color=[HC if m in hm else '#8a8a8a' for m in months])
+ax[2].bar(xm,[merged[m] for m in months],width=24,color='#6b6b6b',zorder=3)
 ax[2].set_ylabel('Merged PRs\nper month')
 for a,l in zip(ax,'abc'):
     a.grid(axis='y',color=GRID,lw=0.6); a.set_axisbelow(True)
     a.text(0.0,1.02,f'({l})',transform=a.transAxes,fontweight='bold',fontsize=8,va='bottom')
-    for h in (HACK if a is not ax[2] else []): a.axvline(h,color=HC,lw=0.9,ls=(0,(3,2)),alpha=0.8,zorder=5)
-ax[0].text(dt.datetime(2020,5,20),83,'Hackathons',fontsize=6.3,color=HC,va='top')
+    for h in HACK: a.axvspan(h-dt.timedelta(days=45),h+dt.timedelta(days=45),color=HC,alpha=0.25,lw=0,zorder=0)
+ax[0].text(dt.datetime(2020,6,10),83,'Hackathons',fontsize=6.3,color=HC,va='top')
 ax[2].xaxis.set_major_locator(mdates.YearLocator(2)); ax[2].xaxis.set_major_formatter(mdates.DateFormatter('%Y'))
 ax[2].set_xlim(START,dt.datetime(2027,1,1))
 plt.setp(ax[2].get_xticklabels(),rotation=0)
