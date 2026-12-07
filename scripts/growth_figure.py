@@ -4,12 +4,12 @@ import datetime as dt, collections
 P=lambda s: dt.datetime.fromisoformat(s[:10])
 def cum(dates):
     d=sorted(P(x) for x in dates); return d,list(range(1,len(d)+1))
-contrib=[l.split('\t')[0] for l in open('/tmp/gh/contributors_dedup.tsv')]
-forks=[l.split('\t')[0] for l in open('/tmp/gh/forks.tsv')]
-stars=[l.split('\t')[0] for l in open('/tmp/gh/stars.tsv')]
-nb=[l.rstrip().split('\t') for l in open('/tmp/gh/notebooks.tsv')]
+contrib=[l.split('\t')[0] for l in open('scripts/data/contributors_dedup.tsv')]
+forks=[l.split('\t')[0] for l in open('scripts/data/forks.tsv')]
+stars=[l.split('\t')[0] for l in open('scripts/data/stars.tsv')]
+nb=[l.rstrip().split('\t') for l in open('scripts/data/notebooks.tsv')]
 merged=collections.Counter()
-for l in open('/tmp/gh/pulls.tsv'):
+for l in open('scripts/data/pulls.tsv'):
     n,c,m,u=l.rstrip('\n').split('\t')
     if m: merged[m[:7]]+=1
 HC='#8e3fb5'
@@ -45,4 +45,4 @@ ax[2].xaxis.set_major_locator(mdates.YearLocator(2)); ax[2].xaxis.set_major_form
 ax[2].set_xlim(START,dt.datetime(2027,1,1))
 plt.setp(ax[2].get_xticklabels(),rotation=0)
 fig.subplots_adjust(left=0.16,right=0.74,top=0.96,bottom=0.05,hspace=0.28)
-fig.savefig('/tmp/growth.png',dpi=300,facecolor='white'); fig.savefig('/tmp/growth.pdf',facecolor='white')
+fig.savefig('growth.pdf',facecolor='white')
