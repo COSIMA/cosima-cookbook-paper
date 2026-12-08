@@ -48,13 +48,6 @@ python scripts/growth_figure.py   # writes growth.pdf
 The script needs only `matplotlib`.
 `scripts/contributors.py` documents how `scripts/data/contributors_dedup.tsv` was built from the raw git and GitHub exports.
 
-## Conventions
-
-- **One sentence per line** in the `.tex` file.
-  This keeps diffs and reviews line-by-line readable; please keep to it when editing, including in Overleaf.
-- Make changes through pull requests on GitHub, or directly in Overleaf for quick text edits.
-- Do not edit the AMS template files (`ametsocV6.2.cls`, `ametsocV6.bst`).
-
 ## License
 
 [Apache License 2.0](LICENSE).
