@@ -153,9 +153,9 @@ The easy access to data and analysis it provides has contributed to the internat
 
 \sigstatement
 Climate and ocean models produce enormous amounts of data, but learning to analyze that data is slow and hard, and much of the know-how lives only in the heads of experienced researchers.
-The COSIMA Cookbook is a free, openly developed collection of step-by-step notebooks that show how to load, analyze, and visualize ocean and sea ice model output, from first steps to advanced diagnostics.
-Written and reviewed by the community that uses it, the Cookbook lowers the barrier to entry for students and scientists from other fields, has supported more than 100 peer-reviewed studies, and offers a template that other modeling communities can follow to share their expertise.
-It also teaches the reasoning needed to check and trust AI-generated analysis code.
+The COSIMA Cookbook is a free, openly developed collection of step-by-step notebooks that show how to load, analyze, and visualize ocean and sea ice model output.
+Written and reviewed by its users, the Cookbook lowers the barrier to entry for students and scientists from other fields, has supported more than 100 peer-reviewed studies, and offers a template that other modeling communities can follow to share their expertise.
+Each recipe also teaches how ocean models work, understanding that matters even more as AI tools write more analysis code.
 
 \ifdraft\else\clearpage\fi % new page
 
@@ -242,12 +242,14 @@ This design makes the Cookbook valuable beyond the immediate COSIMA context.
 Many research communities maintain model output on shared infrastructure and face the same challenge: turning expert tacit knowledge into examples that newcomers can adapt.
 The Cookbook offers a model for how a scientific collaboration can capture that knowledge in version-controlled notebooks, publish it as a living open resource online, and continuously improve it through community contribution.
 
-The rise of AI-assisted coding tools adds a further dimension to the Cookbook's value---and arguably makes it more important, not less.
+Above all, the Cookbook aims to teach, and what it teaches goes beyond code: each recipe is also a lesson in how ocean models work, learned by analyzing their output.
+A student who computes a depth average in a model with a time-varying vertical grid learns why each layer must be weighted by its evolving thickness.
+A student who computes the overturning circulation in a coarse-resolution model discovers that part of the transport is carried not by the resolved flow but by the parameterized eddies of the \citet{GentMcWilliams1990} scheme.
+This understanding would be worth teaching even if AI-generated analysis code were entirely reliable, and the rise of AI-assisted coding tools makes it more important, not less.
 Such tools can rapidly generate analysis code, and they produce far better results when given a well-structured, domain-specific recipe as context rather than starting from scratch.
-But the deeper point is this: as AI-generated code becomes routine, the critical skill shifts from \emph{writing} code to \emph{understanding and evaluating} it.
+As AI-generated code becomes routine, the critical skill shifts from \emph{writing} code to \emph{understanding and evaluating} it.
 A researcher who has worked through the Cookbook knows why a workflow is structured the way it is---which parameters matter, where scientific assumptions enter, and what a plausible result looks like.
-That understanding is what allows AI-generated code to be trusted, corrected, and adapted for specific science questions.
-Resources that teach the reasoning behind an analysis, not just its mechanics, therefore grow more valuable alongside AI adoption.
+That understanding is what allows AI-generated code to be trusted, corrected, and adapted to new science questions, and what turns an analysis into insight about the ocean.
 
 \section*{Learning by cooking}
 
