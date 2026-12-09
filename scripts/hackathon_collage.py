@@ -1,8 +1,10 @@
 """Build the hackathon dress-up photo collage (hackathon-collage.jpg).
 
-Layout: two landscape group photos on the top row, three portraits below.
-Photos come from the ACCESS-Hive Forum; scripts/data/hackathon-photos.tsv
-lists each photo's source post and who posted it, in panel order. Download
+Layout: two photos on the top row and three portraits below, all rows
+filling the same width. Photos come from the ACCESS-Hive Forum;
+scripts/data/hackathon-photos.tsv lists each photo's source post and who
+posted it, in panel order, plus a horizontal crop window (x0, x1 as
+fractions of the width) and the cell aspect ratio (width/height). Download
 them into a folder (named as in the `file` column) and pass that folder as
 the first argument.
 """
@@ -15,9 +17,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 HERE = Path(__file__).parent
 WIDTH = 2400  # pixels
 GAP = 16
-TOP_H = round((WIDTH - GAP) / 2 / 1.5)  # two 3:2 cells
-BOT_W = round((WIDTH - 2 * GAP) / 3)
-BOT_H = round(BOT_W * 4 / 3)  # three 3:4 cells
+ROWS = [2, 3]  # photos per row
 
 
 def fill(im, w, h, top_frac):
@@ -31,11 +31,20 @@ def fill(im, w, h, top_frac):
 
 def main(photo_dir, out):
     rows = list(csv.DictReader(open(HERE / "data" / "hackathon-photos.tsv"), delimiter="\t"))
-    assert len(rows) == 5
-    cells = [(0, 0, (WIDTH - GAP) // 2, TOP_H),
-             ((WIDTH - GAP) // 2 + GAP, 0, WIDTH - (WIDTH - GAP) // 2 - GAP, TOP_H)]
-    cells += [(k * (BOT_W + GAP), TOP_H + GAP, BOT_W, BOT_H) for k in range(3)]
-    canvas = Image.new("RGB", (WIDTH, TOP_H + GAP + BOT_H), "white")
+    assert len(rows) == sum(ROWS)
+    # cell sizes: each row has one height, cells keep their aspect ratios
+    cells, y, k = [], 0, 0
+    for n in ROWS:
+        aspects = [float(r["aspect"]) for r in rows[k:k + n]]
+        h = round((WIDTH - (n - 1) * GAP) / sum(aspects))
+        x = 0
+        for j, a in enumerate(aspects):
+            w = WIDTH - x if j == n - 1 else round(a * h)
+            cells.append((x, y, w, h))
+            x += w + GAP
+        y += h + GAP
+        k += n
+    canvas = Image.new("RGB", (WIDTH, y - GAP), "white")
     draw = ImageDraw.Draw(canvas)
     try:
         font = ImageFont.truetype("DejaVuSans-Bold.ttf", 56)
@@ -43,8 +52,9 @@ def main(photo_dir, out):
         font = ImageFont.load_default()
     for k, (r, (x, y, w, h)) in enumerate(zip(rows, cells)):
         im = ImageOps.exif_transpose(Image.open(Path(photo_dir) / r["file"])).convert("RGB")
+        im = im.crop((round(float(r["x0"]) * im.width), 0, round(float(r["x1"]) * im.width), im.height))
         canvas.paste(fill(im, w, h, float(r["crop_top"])), (x, y))
-        label = f"({'abcde'[k]})"
+        label = f"({'abcdefgh'[k]})"
         draw.rectangle(draw.textbbox((x + 24, y + 20), label, font=font), fill="white")
         draw.text((x + 24, y + 20), label, fill="black", font=font)
     canvas.save(out, quality=90)
