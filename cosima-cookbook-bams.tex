@@ -106,7 +106,7 @@ Paul~Spence,\aff{b,h}
 Dougal~T.~Squire,\aff{c,f}
 Anton~Steketee,\aff{c,f}
 Charles~Turner,\aff{c,f}
-Felipe~Vilela~da~Silva,\aff{s}
+Felipe~Vilela-Silva,\aff{d}
 Marc~White,\aff{c,f}
 Luwei~Yang,\aff{c}
 Claire~Yung,\aff{c}
@@ -116,9 +116,9 @@ and Jan~Zika\aff{l}
 \affiliation{\aff{a}{University of Melbourne, Parkville, Victoria, Australia}\\
 \aff{b}{Australian Research Council Centre of Excellence for the Weather of the 21st Century, Australia}\\
 \aff{c}{Australian National University, Canberra, Australian Capital Territory, Australia}\\
-\aff{d}{University of Brest, Brest, France}\\
+\aff{d}{University of Brest, Plouzané, France}\\
 \aff{e}{Monash University, Clayton, Victoria, Australia}\\
-\aff{f}{Australia’s Climate Simulator (ACCESS-NRI), Australian National University, Canberra, Australian Capital Territory, Australia}\\
+\aff{f}{Australia's Climate Simulator (ACCESS-NRI), Australian National University, Canberra, Australian Capital Territory, Australia}\\
 \aff{g}{Princeton University, Princeton, New Jersey, United States of America}\\
 \aff{h}{University of Tasmania, Hobart, Tasmania, Australia}\\
 \aff{i}{Bureau of Meteorology, Australia}\\
@@ -130,8 +130,7 @@ and Jan~Zika\aff{l}
 \aff{o}{California Institute of Technology, Pasadena, California, United States of America}\\
 \aff{p}{Earthdata Associates, Canada}\\
 \aff{q}{University of Southampton, Southampton, United Kingdom}\\
-\aff{r}{Indian Institute of Technology Delhi, New Delhi, India}\\
-\aff{s}{IFREMER -- French Institute for Ocean Science, France}
+\aff{r}{Indian Institute of Technology Delhi, New Delhi, India}
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -142,10 +141,12 @@ and Jan~Zika\aff{l}
 It has been developed by the Consortium for Ocean--Sea Ice Modelling in Australia (COSIMA) as a community resource for researchers, students, and practitioners working with large gridded ocean and sea ice model output.
 Born out of the analysis of output from the ACCESS-OM2 global ocean--sea ice model, it has since grown to cover MOM6-based configurations such as ACCESS-OM3 and regional models, and its workflows carry over to any model output that can be loaded with Python's Xarray package.
 The Cookbook is organized around a gastronomy theme: ``Cooking Tutorials'' teach generic, transferable techniques for handling model output, while ``Easy Recipes,'' ``Advanced Recipes,'' and ``Regional Specialties'' are self-contained notebooks that show how to perform concrete diagnostics and analyses.
-Along the way, the notebooks demonstrate python-based open-source tools for the scientific analysis of large data, including Intake catalogs, Xarray, Dask, xgcm, xESMF, eofs, Parcels, matplotlib, and Cartopy.
-The Cookbook addresses the steep entry cost of analyzing climate model output: it packages expert, often tacit, knowledge into complete, well-documented, and reusable workflows, in the same medium in which researchers actually work.
+Along the way, the notebooks demonstrate Python-based open-source tools for the scientific analysis of large data, including Intake catalogs, Xarray, Dask, xgcm, xESMF, eofs, Parcels, matplotlib, and Cartopy.
+The Cookbook addresses the steep entry cost of analyzing ocean and sea ice model output: it packages expert, often tacit, knowledge into complete, well-documented, and reusable workflows, in the same medium in which researchers actually work.
 It is developed openly on GitHub, is published as a documentation website, and is continuously reviewed and extended by its community through pull requests and regular hackathons.
-The easy access to data and analysis it provides has contributed to the international adoption of ACCESS ocean and sea ice model configurations, and has facilitated well over 100 peer-reviewed papers and more than 20 PhD projects.}
+% The easy access to data and analysis it provides has contributed to the international adoption of ACCESS ocean and sea ice model configurations, and has facilitated well over 100 peer-reviewed papers and more than 20 PhD projects.
+Its streamlined data access and analysis tools have spurred global adoption of ACCESS ocean and sea ice model configurations—enabling well over 100 peer-reviewed papers and more than 20 PhD projects.
+}
 
 \begin{document}
 
@@ -172,7 +173,7 @@ Powerful tools for analyzing modern climate and ocean model output exist (e.g., 
 The COSIMA Cookbook was created to close that gap.
 It is an open educational resource for analyzing ocean and sea ice model output in Jupyter notebooks \citep{kluyver2016jupyter}, developed by the Consortium for Ocean--Sea Ice Modelling in Australia (COSIMA; \url{https://cosima.org.au}) for researchers, students, and practitioners working with large gridded ocean and sea ice model output.
 The Cookbook was born out of the analysis of output from the ACCESS-OM2 global ocean--sea ice model \citep{kiss2020accessom2}, which most recipes still use.
-It has since grown beyond that model: recipes now also analyze the MOM6-based ACCESS-OM3 \citep{adcroft2019om4} and regional and circumpolar MOM6 configurations \citep{barnes2024regionalmom6,schmidt2025aabw}, and they have been the community's starting point for analyzing these newer models.
+It has since grown beyond that model: recipes now also analyze configurations based on MOM6 \citep{adcroft2019om4} such as regional and circumpolar MOM6 configurations \citep{barnes2024regionalmom6,schmidt2025aabw} and the global ACCESS-OM3 model (under development), and they have been the community's starting point for analyzing these newer models.
 The Cookbook is developed openly in a GitHub repository, with all content exposed through a documentation site built with Sphinx \citep{sphinx} (Fig.~\ref{fig:website}).
 Tagged versions of the repository are archived as citable releases \citep{cosimaCookbook}.
 
@@ -183,7 +184,7 @@ Annual workshops and hackathons since then have gradually shaped the repository 
 \begin{figure*}[t]
   \centering
   \noindent\includegraphics[width=\textwidth]{website.png}
-  \caption{The COSIMA Cookbook documentation website, showing the Easy Recipes gallery, in which each thumbnail links to a rendered recipe notebook.
+  \caption{The Easy Recipes gallery in the COSIMA Cookbook documentation website, where each thumbnail links to a rendered recipe notebook.
 The website lives at \protect\url{https://cosima-recipes.readthedocs.io}.}
   \label{fig:website}
 \end{figure*}
@@ -238,13 +239,13 @@ Second, the repository distinguishes tutorials from recipes: tutorials teach tra
 Third, the project includes contributor guidance and notebook review conventions that encourage new analyses to be written in a reusable and pedagogically clear style.
 A caveat is that most recipes use high-resolution model output with datasets of order terabytes, so the underlying data are not always practical to distribute or mirror in full.
 However, beyond the data-loading step, which usually happens early in each recipe, the analysis workflows are generally applicable to most ocean--sea ice model outputs that can be loaded with Xarray.
-Dedicated tutorials explain the differences between the staggered grids of MOM5 and MOM6 and show how to write model-agnostic analysis code using CF metadata conventions, so that a recipe written for one model can be adapted to another.
+Dedicated tutorials explain the differences between the staggered grids of MOM5 and MOM6 and show how to write model-agnostic analysis code using Climate and Forecast (CF) metadata conventions, so that a recipe written for one model can be adapted to another.
 
 This design makes the Cookbook valuable beyond the immediate COSIMA context.
 Many research communities maintain model output on shared infrastructure and face the same challenge: turning expert tacit knowledge into examples that newcomers can adapt.
-The Cookbook offers a model for how a scientific collaboration can capture that knowledge in version-controlled notebooks, publish it as a living open resource online, and continuously improve it through community contribution.
+The Cookbook offers an example for how a scientific collaboration can capture that knowledge in version-controlled notebooks, publish it as a living open resource online, and continuously improve it through community contribution.
 
-Above all, the Cookbook aims to teach: each recipe is also a lesson in how ocean models work, learned by analyzing their output.
+Above all, the Cookbook aims to teach. Each recipe is also a hands-on lesson in how ocean models work.
 That understanding would be worth teaching even if AI-generated code were entirely reliable.
 If anything, the rise of AI-assisted coding tools makes such teaching all the more important.
 Such tools can rapidly generate analysis code, and they produce far better results when given a well-structured, domain-specific recipe as context rather than starting from scratch.
@@ -260,7 +261,7 @@ These lead into domain-focused recipes, giving learners an incremental path from
 The categories of ``easy'' and ``advanced'' recipes provide a lightweight cue about expected complexity and scope.
 
 The tutorials and recipes showcase Jupyter-based analysis that can be run directly on Australia's National Computational Infrastructure (NCI), and include guidance on running notebooks through JupyterLab sessions and on accessing shared data holdings.
-This makes the Cookbook more than a static collection of examples: it is operational documentation for a real analysis environment.
+This makes the Cookbook more than a static collection of examples: it is an operational documentation for a real analysis environment.
 At the same time, the notebooks demonstrate broadly transferable workflows for working with labeled geophysical data, so individual lessons can be reused or adapted for specific research questions or for use on other computational platforms.
 
 The project also supports community authorship.
@@ -269,7 +270,7 @@ This is particularly valuable because it is relatively rare for the computer cod
 The COSIMA community provides several examples of the recipe ecosystem being extended into full research projects built on peer-authored software repositories on GitHub, where analysis workflows, methods, and implementation choices are exposed to community scrutiny and reuse.
 In that sense, the Cookbook functions both as a learning resource for end users and as a framework for teaching reproducible scientific communication through notebook design and peer review.
 During regularly organized hackathons, the community reviews, updates, and extends existing recipes, ensuring the Cookbook remains a living resource that keeps pace with evolving tools and community best practices.
-Between hackathons, an automated workflow maintained by Australia's Climate Simulator National Research Infrastructure (ACCESS-NRI) that supports the ACCESS models, runs every recipe each week on Gadi, the NCI supercomputer, using the conda analysis environments that ACCESS-NRI curates for the community (\url{https://github.com/ACCESS-NRI/COSIMA-recipes-workflow}).
+Between hackathons, the Cookbook is tested continuously by Australia's Climate Simulator (ACCESS-NRI; \url{https://access-nri.org.au}), the national research infrastructure that develops, releases, and supports the ACCESS models and the tools around them for the Australian research community. An automated workflow maintained by ACCESS-NRI runs every recipe each week on Gadi, the NCI supercomputer, using the conda analysis environments that ACCESS-NRI curates for the community (\url{https://github.com/ACCESS-NRI/COSIMA-recipes-workflow}).
 This continuous testing catches recipes broken by updates to the underlying software stack before users encounter them, and a public dashboard reports which recipes currently run successfully (\url{https://access-nri.github.io/COSIMA-recipes-workflow}).
 Since 2018, 50 people have contributed to the repository, and each hackathon brings a burst of merged pull requests and new contributors (Fig.~\ref{fig:growth}).
 Over the same period, a loose collection of mostly unreviewed example notebooks has been replaced by a curated set of tutorials and peer-reviewed recipes.
@@ -314,7 +315,7 @@ It is what turned a folder of broken scripts into a curated collection of recipe
 % ACKNOWLEDGMENTS
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \acknowledgments
-This work was supported by computational resources provided by the Australian Government through the National Computational Infrastructure (NCI) under the National Computational Merit Allocation Scheme and the Australian National University Allocation Scheme.
+This work was supported by resources provided by the National Computational Infrastructure (NCI) and Australia's Climate Simulator (ACCESS-NRI), which are funded by the Australian Government's National Collaborative Research Infrastructure Strategy (NCRIS). Computational resources at NCI were supported through the National Computational Merit Allocation Scheme and the Australian National University Allocation Scheme.
 We thank the vibrant communities of the Consortium for Ocean--Sea Ice Modelling in Australia (COSIMA; \url{https://cosima.org.au}) and Australia's Climate Simulator (ACCESS-NRI; \url{https://access-nri.org.au}) for making the ACCESS-OM2 and ACCESS-OM3 outputs and analysis tools available through the NCI.
 We further acknowledge funding from the Australian Research Council under the Centres of Excellence for Climate Extremes CE170100023 and for the Weather of the 21st Century CE230100012, the Linkage Infrastructure, Equipment and Facilities LP160100073 and LP200100406, and the Discovery Project DP240101274.
 
