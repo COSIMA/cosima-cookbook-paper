@@ -140,8 +140,8 @@ and Jan~Zika\aff{u}
 % ABSTRACT (250 words maximum)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\abstract{The COSIMA Cookbook is an open educational resource (OER) for analyzing ocean and sea ice model output in Jupyter notebooks.
-It has been developed by the Consortium for Ocean--Sea Ice Modelling in Australia (COSIMA) as a community resource for researchers, students, and practitioners working with large gridded ocean and sea ice model output.
+\abstract{The COSIMA Cookbook is an open educational resource for analyzing ocean and sea ice model output in Jupyter notebooks.
+It has been developed by the Consortium for Ocean--Sea Ice Modelling in Australia (COSIMA) as a community resource for researchers, educators, students, and practitioners working with large gridded ocean and sea ice model output.
 Born out of the analysis of output from the ACCESS-OM2 global ocean--sea ice model, it has since grown to cover MOM6-based configurations such as ACCESS-OM3 and regional models, and its workflows carry over to any model output that can be loaded with Python's Xarray package.
 The Cookbook is organized around a gastronomy theme: ``Cooking Tutorials'' teach generic, transferable techniques for handling model output, while ``Easy Recipes,'' ``Advanced Recipes,'' and ``Regional Specialties'' are self-contained notebooks that show how to perform concrete diagnostics and analyses.
 Along the way, the notebooks demonstrate Python-based open-source tools for the scientific analysis of large data, including Intake catalogs, Xarray, Dask, xgcm, xESMF, eofs, Parcels, matplotlib, and Cartopy.
@@ -176,7 +176,7 @@ The COSIMA Cookbook was created to close that gap.
 It is an open educational resource for analyzing ocean and sea ice model output in Jupyter notebooks \citep{kluyver2016jupyter}, developed by the Consortium for Ocean--Sea Ice Modelling in Australia (COSIMA; \url{https://cosima.org.au}) for researchers, students, and practitioners working with large gridded ocean and sea ice model output.
 The Cookbook was born out of the analysis of output from the ACCESS-OM2 global ocean--sea ice model \citep{kiss2020accessom2}, which most recipes still use.
 It has since grown beyond that model: recipes now also analyze configurations based on MOM6 \citep{adcroft2019om4} such as regional and circumpolar MOM6 configurations \citep{barnes2024regionalmom6,schmidt2025aabw} and the global ACCESS-OM3 model (under development), and they have been the community's starting point for analyzing these newer models.
-The Cookbook is developed openly in a GitHub repository, with all content exposed through a documentation site built with Sphinx \citep{sphinx} (Fig.~\ref{fig:website}).
+The Cookbook is developed openly in a GitHub repository (\url{https://github.com/COSIMA/cosima-recipes}), with all content exposed through a documentation site built with Sphinx \citep{sphinx} (Fig.~\ref{fig:website}).
 Tagged versions of the repository are archived as citable releases \citep{cosimaCookbook}.
 
 The Cookbook grew out of a loosely organized collection of Python scripts and Jupyter notebooks---many of which were broken (e.g., either pointing to data that was not there anymore, using outdated python packages, or simply sprinkled with bugs).
@@ -223,7 +223,7 @@ Analyzing or configuring climate models carries a steep entry cost.
 New users must learn how to find datasets, load them efficiently, interpret metadata, operate on multidimensional arrays, and produce scientifically meaningful diagnostics.
 Productive use requires fluency not only in Python and Jupyter, but also in navigating high-dimensional, often very large model output, shared high-performance computing environments, and domain-specific analysis conventions \citep{cosima_movie}.
 General-purpose libraries such as Xarray \citep{hoyer2017xarray} provide the foundations for these tasks, but they do not by themselves show a learner how to translate a research question into a robust analysis workflow for a specific model and computing environment.
-The Cookbook serves as a learning tool for those new to ocean and sea ice science, showing how to interrogate model output and visualize commonly used diagnostics--skills that transfer broadly across models and computing environments.
+The Cookbook serves as a learning tool for those new to ocean and sea ice science, showing how to interrogate model output and visualize commonly used diagnostics -- skills that transfer broadly across models and computing environments.
 
 The gap is not only pedagogical; it directly slows science.
 Before any analysis can begin, a newcomer typically spends substantial time deciphering the structure of the output, the relevant conventions, and the computational environment.
@@ -269,7 +269,7 @@ At the same time, the notebooks demonstrate broadly transferable workflows for w
 
 The project also supports community authorship.
 Contributors are encouraged to submit new recipes (i.e., notebooks) through pull requests, document their methods clearly, and generalize workflows so that they remain useful to others.
-This is particularly valuable, because it is relatively rare for the computer code underlying scientific analyses to be peer-reviewed with the same care as the manuscript itself.
+This is particularly valuable because it is relatively rare for the computer code underlying scientific analyses to be peer reviewed with the same care as the manuscript itself.
 The COSIMA community provides several examples of the recipe ecosystem being extended into full research projects built on peer-authored software repositories on GitHub, where analysis workflows, methods, and implementation choices are exposed to community scrutiny and reuse.
 In that sense, the Cookbook functions both as a learning resource for end users and as a framework for teaching reproducible scientific communication through notebook design and peer review.
 During regularly organized hackathons, experienced members teach newcomers the tools and workflows, and the community reviews, updates, and extends existing recipes, ensuring the Cookbook remains a living resource that keeps pace with evolving tools and community best practices.
@@ -303,7 +303,7 @@ The next phase of the Cookbook follows the community's move to MOM6-based models
 Since 2025, several recipes have been rewritten for MOM6 output and others now explain how to adapt them; we will continue this work as ACCESS-OM3 and regional MOM6 configurations are taken up more widely.
 With a single recipe so far, the Regional Specialties section has the most room to grow, and we particularly welcome contributions from regional modelers.
 
-Other modelling communities can reuse the Cookbook's ingredients as they stand.
+Other modeling communities can reuse the Cookbook's ingredients as they stand.
 The Cookbook and its weekly testing workflow are both openly licensed (Apache 2.0) on GitHub, so their structure, contributor guidelines, and tests can be adapted to another model and computing system.
 The COSIMA Cookbook's recipe format has already been adopted elsewhere: the NEMO Cookbook (\url{https://github.com/NOC-MSM/nemo_cookbook}; \citealp{tooth2026nemo}), developed at the UK National Oceanography Centre, offers self-contained, documented recipe notebooks for output from the NEMO ocean model \citep{madec2026nemo}.
 We welcome collaborations with groups that want to start a cookbook of their own, and with efforts such as Project Pythia that share recipes across the geosciences.
